@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複雑な課題を、仕組みで解く。| システムデザイナー</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #0f4c75;
+            --highlight: #3282b8;
+            --light: #f8f9fa;
+            --text: #2d3436;
+            --gray: #636e72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="100" fill="rgba(255,255,255,0.03)"/><rect width="100" height="1" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            margin-bottom: 16px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero .lead {
+            font-size: 18px;
+            margin-bottom: 48px;
+            opacity: 0.85;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 16px 48px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 64px;
+        }
+
+        /* Brand Essence */
+        .essence-box {
+            background: var(--primary);
+            color: white;
+            padding: 48px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .essence-box h3 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .essence-box .statement {
+            font-size: 20px;
+            font-style: italic;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 24px;
+            margin-top: 24px;
+        }
+
+        /* Value Grid */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            border-left: 4px solid var(--highlight);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .value-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Services */
+        .service-list {
+            display: grid;
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .service-item {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            border: 2px solid var(--light);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 24px;
+            align-items: start;
+            transition: border-color 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: var(--highlight);
+        }
+
+        .service-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--highlight);
+            min-width: 60px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .service-content p {
+            color: var(--gray);
+        }
+
+        /* Differentiators */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .diff-card {
+            text-align: center;
+            padding: 32px 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .diff-card .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .diff-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .diff-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* About */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px;
+            border-radius: 8px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        }
+
+        .about-content h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .keyword {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--highlight) 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-white {
+            background: white;
+            color: var(--primary);
+            padding: 16px 48px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .lead {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .service-item {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin-left: 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">System Designer</div>
+            <nav>
+                <a href="#value">提供価値</a>
+                <a href="#services">サービス</a>
+                <a href="#about">プロフィール</a>
+                <a href="#contact">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>複雑な課題を、仕組みで解く。</h1>
+                <p class="tagline">構造から価値を設計する「知の建築家」</p>
+                <p class="lead">システム思考×デザイン思考×AIで、構造から戦略と実装を設計。<br>再現性ある成長をつくります。</p>
+                <a href="#contact" class="cta-button">無料ディスカバリー(30分)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="essence">
+        <div class="container">
+            <div class="essence-box">
+                <h3>Structure creates freedom.</h3>
+                <p>構造は自由をつくる</p>
+                <p class="statement">複雑な時代において、重要なのは"仕組みをデザインする力"。<br>コンサルティング・マーケティング・AIを横断し、<br>問題を構造から捉え、再現性ある成長を設計する。<br>それが、私の定義する「システムデザイン」です。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="value">
+        <div class="container">
+            <h2 class="section-title">提供価値</h2>
+            <p class="section-subtitle">抽象(構造)を具体(戦略・実装)へ確実に橋渡しし、再現性ある成長を設計</p>
+
+            <div class="value-grid">
+                <div class="value-card">
+                    <h3>全体最適設計</h3>
+                    <p>因果・構造を可視化し、再現性ある施策ポートフォリオに落とし込みます。部分最適ではなく、システム全体の最適化を実現します。</p>
+                </div>
+
+                <div class="value-card">
+                    <h3>統合力</h3>
+                    <p>コンサル・マーケティング・データ・AIを一つの運用設計に統合。バラバラな施策を、一貫性のある仕組みに変えます。</p>
+                </div>
+
+                <div class="value-card">
+                    <h3>実装伴走</h3>
+                    <p>思考設計からMVP/PoC/運用フローまで実装し、学習サイクルを回します。デッキで終わらせず、確実に運用に着地させます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">サービス</h2>
+            <p class="section-subtitle">構造化から実装、定着まで一貫して伴走</p>
+
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="service-number">01</div>
+                    <div class="service-content">
+                        <h3>構造化ディスカバリー(2-4週)</h3>
+                        <p>現状把握、因果ループ/連関図作成、課題構造と仮説の合意。複雑に絡み合った課題を、見える化し、チーム全体で認識を揃えます。</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-number">02</div>
+                    <div class="service-content">
+                        <h3>システムデザイン(4-8週)</h3>
+                        <p>施策体系/データ設計/役割分担/運用プロセス、KPIツリーと検証設計。構造理解を、実行可能な戦略と実装計画に変換します。</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-number">03</div>
+                    <div class="service-content">
+                        <h3>実装伴走(継続)</h3>
+                        <p>PoC→MVP→定着、ダッシュボード/プロンプト運用/ナレッジ循環の設計。小さく始めて速く学び、組織に定着させます。</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-number">04</div>
+                    <div class="service-content">
+                        <h3>トレーニング</h3>
+                        <p>思考の型(左脳×右脳)とファシリテーション導入。チーム自身がシステム思考とデザイン思考を使いこなせるように支援します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="differentiators">
+        <div class="container">
+            <h2 class="section-title">差別化要因</h2>
+            <p class="section-subtitle">他にはない、独自の強み</p>
+
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="icon">🏗️</div>
+                    <h3>構造×創造の両利き</h3>
+                    <p>論理とデザインを同時に運転。左脳と右脳を統合した思考で解決します。</p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="icon">🔄</div>
+                    <h3>抽象⇄具体の往復</h3>
+                    <p>デッキで終わらせず運用に着地。構造理解から実装まで一貫して伴走します。</p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="icon">🤖</div>
+                    <h3>AIを"仕組み"に</h3>
+                    <p>AIを点で使うのではなく、人×AIの知の流れ全体を設計します。</p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="icon">🎯</div>
+                    <h3>静かな戦略性</h3>
+                    <p>騒がず、確実に効かせる。本質を捉え、持続可能な成長を実現します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">プロフィール</h2>
+            <p class="section-subtitle">システムデザイナー | 知の建築家</p>
+
+            <div class="about-content">
+                <h3>複雑を仕組みで解く</h3>
+                <p>システム思考とデザイン思考を横断し、コンサルティング・マーケティング・データ・AIを統合。抽象(構造)を具体(戦略/運用)へ橋渡しし、再現性ある成長を設計します。</p>
+
+                <p>予測困難な時代において、場当たり的な施策では勝てません。私はシステム思考×デザイン思考で課題の因果を可視化し、コンサル・マーケ・データ・AIを統合した"仕組み"に落とし込みます。抽象から具体まで伴走し、再現性ある成長を設計します。</p>
+
+                <h3 style="margin-top: 40px;">合言葉</h3>
+                <p style="font-style: italic; font-size: 20px; color: var(--accent);">"Structure creates freedom."</p>
+
+                <div class="keywords">
+                    <span class="keyword">Structure</span>
+                    <span class="keyword">Design</span>
+                    <span class="keyword">Architecture</span>
+                    <span class="keyword">Systemic Strategy</span>
+                    <span class="keyword">Logic × Design</span>
+                    <span class="keyword">AI × Human</span>
+                    <span class="keyword">Cognitive Infrastructure</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>まずは無料ディスカバリーから</h2>
+            <p>30分の対話で、あなたの課題の構造を一緒に見つめてみませんか?</p>
+            <a href="#" class="cta-white">無料相談に申し込む</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 System Designer. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
